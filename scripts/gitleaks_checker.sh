@@ -14,7 +14,7 @@ if ! git rev-parse --verify --quiet HEAD >/dev/null; then
 fi
 
 status=0
-go run github.com/gitleaks/gitleaks/v8@v8.30.1 git --redact --verbose --exit-code 2 || status=$?
+go run github.com/zricethezav/gitleaks/v8@v8.30.1 git --redact --verbose --exit-code 2 || status=$?
 
 case "$status" in
 0)

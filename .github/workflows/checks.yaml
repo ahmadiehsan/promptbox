@@ -33,7 +33,7 @@ jobs:
         run: scripts/install_build_deps.sh
 
       - name: 🐍 Set up uv
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: 🔍 Run the checks
         run: scripts/run_checks.sh
