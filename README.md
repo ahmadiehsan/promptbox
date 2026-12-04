@@ -26,7 +26,7 @@ The window also needs a graphical session, over EGL with X11 or Wayland. A comma
 
 The target platform is Linux on x86-64 and arm64. Building it needs:
 
-- Go 1.25.
+- Go 1.26.
 - A C toolchain, because Gio and the SQLite driver both build through CGO.
 - The X11/Wayland development headers, for Gio.
 - `just`.
