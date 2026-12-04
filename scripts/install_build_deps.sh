@@ -9,6 +9,7 @@ sudo apt-get install -y --no-install-recommends \
     pkg-config \
     libegl-dev \
     libffi-dev \
+    libvulkan-dev \
     libwayland-dev \
     libx11-dev \
     libx11-xcb-dev \

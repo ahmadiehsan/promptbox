@@ -28,7 +28,7 @@ The target platform is Linux on x86-64 and arm64. Building it needs:
 
 - Go 1.26.
 - A C toolchain, because Gio and the SQLite driver both build through CGO.
-- The X11/Wayland development headers, for Gio.
+- The X11, Wayland and Vulkan development headers, for Gio.
 - `just`.
 - `uv`, whose `uvx` runs the pre-commit hooks.
 
