@@ -1,0 +1,77 @@
+name: Release
+
+on:
+  push:
+    tags: [ 'v[0-9]*' ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: ✅ Checks
+    uses: ./.github/workflows/checks.yaml
+
+  build:
+    name: 🏗️ Build ${{ matrix.arch }}
+    needs: checks
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: 📥 Check out
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: 🧰 Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: 📦 Install build dependencies
+        run: scripts/install_build_deps.sh
+
+      - name: 🔨 Build the archive
+        run: scripts/build_release.sh "$(scripts/print_version.sh "$GITHUB_REF_NAME")" "${{ matrix.arch }}"
+
+      - name: ⬆️ Upload the archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: promptbox-${{ matrix.arch }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: 🚀 Release
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: 📥 Check out
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: ⬇️ Download the archives
+        uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: 🚀 Publish the release
+        run: scripts/publish_release.sh "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
